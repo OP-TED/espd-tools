@@ -1,4 +1,4 @@
-// Task 1.3 test — structural-equivalence gate.
+// Test: structural-equivalence gate.
 //
 //   - C31 compiled criterion passes the gate.
 //   - A deliberately mutated compiled criterion fails with a readable diff.

@@ -1,4 +1,4 @@
-// Task 2.1 — value-type registry: loading, Genericode validation, provenance.
+// Value-type registry: loading, Genericode validation, provenance.
 //
 // The registry (value-types.json) adds, per ValueDataTypeCode: the JSON
 // instanceShape and the request/response UBL value bindings. ResponseDataType.gc
@@ -7,7 +7,7 @@
 // This module:
 //   - loads the registry and the Genericode source;
 //   - validates every registry value type against the gc (exists + ACTIVE +
-//     description match) -> R4.4 / R8.1;
+//     description match);
 //   - checks the gc ShortName/Version match the declared provenance;
 //   - validates that every value type a criterion USES is defined;
 //   - exposes provenance (shortName + version) for the compiled-model envelope.
@@ -81,7 +81,7 @@ export function validateRegistry({ registry, gcXml, gcRows }) {
 
 /**
  * Ensure every value type used by a criterion's value leaves is defined in the
- * registry (R4.4). Reports all unknown types at once.
+ * registry. Reports all unknown types at once.
  */
 export function validateCriterionValueTypes(compiledOrCore, registry) {
   const leaves = leavesOf(compiledOrCore);

@@ -1,4 +1,4 @@
-// Task 2.2 test — codelist-attribute profile + Schematron cross-check.
+// Test: codelist-attribute profile and its Schematron cross-check.
 //
 // Usage: node codelist-attributes.test.mjs
 

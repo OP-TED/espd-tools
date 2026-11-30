@@ -73,7 +73,7 @@ after(() => fs.rmSync(tmp, { recursive: true, force: true }));
     assert.match(checkPart('partI').problems.join('\n'), /sectionA\.mapping\.json: .*must match a schema in anyOf/);
   });
 
-  check('a README.md (design notes) is allowed and is not published', () => {
+  check('a README.md (authoring notes) is allowed and is not published', () => {
     build();
     write('README.md', '# notes');
     assert.deepEqual(checkPart('partI').problems, []);
@@ -108,6 +108,14 @@ after(() => fs.rmSync(tmp, { recursive: true, force: true }));
     assert.match(checkPart('partI').problems.join('\n'), /does not match the folder name/);
   });
 
+  check('a `format` in a schema is checked: a date that is not a date is reported', () => {
+    build();
+    write('sectionA.schema.json', { type: 'object', properties: { partI: { type: 'object', properties: { d: { type: 'string', format: 'date' } } } } });
+    write('sectionA.example.json', { partI: { d: '2023-01-01' } });
+    assert.deepEqual(checkPart('partI').problems, []);
+    write('sectionA.example.json', { partI: { d: 'not-a-date' } });
+    assert.match(checkPart('partI').problems.join('\n'), /sectionA\.example\.json: \/partI\/d must match format "date"/);
+  });
   check('an example that does not validate against its schema is reported', () => {
     build();
     write('sectionA.example.json', {});

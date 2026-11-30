@@ -1,4 +1,4 @@
-// Task 2.3 test — Option B encoding profile encodes core nodes correctly.
+// Test: the encoding profile encodes core nodes correctly.
 //
 // Usage: node encoding-profile.test.mjs
 

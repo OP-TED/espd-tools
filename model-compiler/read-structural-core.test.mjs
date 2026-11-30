@@ -1,4 +1,4 @@
-// Task 1.1 test — lean-consumption / forward-compatibility guarantee.
+// Test: lean-consumption / forward-compatibility guarantee.
 //
 // Asserts the structural-core reader depends ONLY on minimal-core fields: it
 // must produce the SAME core from the full espd-edm.json and from a condensed

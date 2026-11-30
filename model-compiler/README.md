@@ -69,7 +69,7 @@ criteria.
 
 `compiled/<key>.json` is what lets an implementation derive its own layers (for example a form)
 from the published model without the EA export or the enrichment sources. This was checked with
-the `espd-demo` form generator: all 62 forms derived from `compiled/` plus
+the `espd-demo` form generation: all 62 forms derived from `compiled/` plus
 `registries/value-types.json` are identical to the ones the demo generates today.
 
 The envelope records the ESPD and UBL versions (read from `codelists.json`), the SHA-256 of the
@@ -206,7 +206,7 @@ example (candidates for fixes in the generators):
 
 The generator-focused probe tests that used to live in `espd-demo` (nested arrays, repeatable groups,
 the C07 and breadth probes, the response-mapping roundtrip) were not ported: they also exercised the
-mapping engine and the form generator, which stay in the demo. Their intent is covered by the generic
+mapping engine and the form generation, which stay in the demo. Their intent is covered by the generic
 roundtrip over all 62 published criteria in the demo and by the parity and generic tests here; porting
 their generator-only assertions is open work.
 

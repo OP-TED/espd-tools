@@ -1,7 +1,7 @@
-// Task 1.1 — lean structural-core reader.
+// Lean structural-core reader.
 //
-// Reads ONLY the minimal structural core from espd-edm.json (design: "keep
-// espd-edm.json as-is, consume it leanly"). It deliberately depends on NONE of
+// Reads ONLY the minimal structural core from espd-edm.json (espd-edm.json is
+// consumed as it is, leanly). It deliberately depends on NONE of
 // the following, so that a future condensed espd-edm.json keeps working:
 //   - encoding fields:   xmlElementName, xmlChildren
 //   - derivable fields:  responsepath, contentpath

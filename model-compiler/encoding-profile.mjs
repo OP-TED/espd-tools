@@ -1,7 +1,7 @@
-// Task 2.3 — Option B encoding profile.
+// Encoding profile.
 //
-// Promotes the probe's hard-coded kind walk into a declarative encoding profile
-// and provides the per-node encoding primitive the generators (task 3) use.
+// Describes, as a declarative profile, how each kind of node is encoded
+// and provides the per-node encoding primitive the mapping generators use.
 //
 // For a structural-core node + its depth + a side (request/response), encodeNode
 // returns the element name and the ordered scaffold children, each resolved as:
@@ -59,7 +59,7 @@ export function leafInstancePath(criterion, leaf) {
 }
 
 /**
- * Task 7.0 — which of a leaf's binding-path segments are ARRAY CONTAINERS
+ * Which of a leaf's binding-path segments are ARRAY CONTAINERS
  * introduced by repeatable groups? Returns a SORTED array of prefix lengths
  * (number of leading binding-path segments) — one per matching container — so
  * NESTED repeatable groups (C34/C36) are all reported, e.g. `[1, 2]` means both

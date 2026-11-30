@@ -1,4 +1,4 @@
-// Task 1.2 — enrichment-sidecar overlay.
+// Enrichment-sidecar overlay.
 //
 // Joins a per-criterion enrichment sidecar onto the structural core by EA
 // correlation path (requestpath). The sidecar carries the information that is
@@ -10,7 +10,7 @@
 //   leaf.id, leaf.instanceBinding
 // attached. The core is cloned, never mutated.
 //
-// Fail-fast (design R1.2/R1.3, R3.1-R3.5):
+// Fail-fast:
 //   - stale correlation path            (sidecar path not present in the core)
 //   - un-enriched requirement/question  (a value leaf with no sidecar entry)
 //   - duplicate semantic id             (two components share an id)
@@ -36,8 +36,8 @@ export function overlayEnrichment(core, sidecar) {
 
   const compiled = clone(core);
   compiled.id = sidecar.criterion.id ?? core.code;
-  // The EA tag (e.g. OT65, C01). Carried onto the compiled criterion so the form
-  // generator can key i18n by the stable id — the tag disambiguates the "OT"
+  // The EA tag (e.g. C65_OT, C01). Carried onto the compiled criterion so a
+  // consumer can key its own layers by a stable id: the tag disambiguates the "OT"
   // family (several criteria share code "OT"). Absent for criteria that declare
   // no tag (their code is already a unique stable id).
   if (sidecar.criterion.tag) compiled.tag = sidecar.criterion.tag;
@@ -50,7 +50,7 @@ export function overlayEnrichment(core, sidecar) {
 
   // Index leaves AND groups by correlation path. Groups are indexable so a
   // REPEATABLE group (EA cardinality 0..n / 1..n) can carry its own binding,
-  // declaring the array container its leaves live inside (task 7.0).
+  // declaring the array container its leaves live inside.
   const leaves = leavesOf(compiled);
   const leafByPath = new Map();
   for (const leaf of leaves) {
@@ -88,7 +88,7 @@ export function overlayEnrichment(core, sidecar) {
       // value type is wrong for them (e.g. the two CODE_BOOLEAN leaves whose
       // boolean-gui-control-type codelist is a GUI-render hint). Shape:
       //   { element, const? , valueMap? }  (see generate-request-mapping).
-      // Kept as data so the generator stays criterion-agnostic (R11.4).
+      // Kept as data so the generator stays criterion-agnostic.
       if (meta.requestValue) leaf.requestValue = meta.requestValue;
       usedPaths.add(reqpath);
       continue;

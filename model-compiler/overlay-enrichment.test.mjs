@@ -1,4 +1,4 @@
-// Task 1.2 test — enrichment overlay happy path + fail-fast checks.
+// Test: enrichment overlay happy path + fail-fast checks.
 //
 // Usage: node overlay-enrichment.test.mjs
 
@@ -79,7 +79,7 @@ expectThrow('fail-fast: stale correlation path (matches no leaf or group)', () =
   overlayEnrichment(core, s);
 }, 'correlation path not found');
 
-// Task 7.0 — binding a GROUP is only allowed for repeatable groups, and the
+// Binding a GROUP is only allowed for repeatable groups, and the
 // binding must declare it. RG1 is 1..n (repeatable) but a binding without
 // repeatable:true is rejected.
 expectThrow('fail-fast: group binding without repeatable:true', () => {

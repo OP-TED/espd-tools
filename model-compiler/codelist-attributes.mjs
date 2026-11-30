@@ -1,4 +1,4 @@
-// Task 2.2 — codelist-attribute profile.
+// Codelist-attribute profile.
 //
 // Provides the fixed code-list attribute sets the Schematron requires on code
 // elements, defined once per codelist. The compiler stamps these onto code

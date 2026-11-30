@@ -1,9 +1,9 @@
-// Task 1.3 — structural-equivalence gate.
+// Structural-equivalence gate.
 //
 // Proves the compiled criterion is a faithful, lossless projection of the EA
 // criterion: enrichment never silently alters the authoritative ESPD structure.
 //
-// In the lean design the compiler does not retain the full EA node; it reads a
+// The compiler does not retain the full EA node; it reads a
 // minimal structural core and overlays semantic fields (id, instanceModel,
 // instanceBinding). So the gate works by normalising BOTH sides into the same
 // canonical structural form and asserting deep equality:

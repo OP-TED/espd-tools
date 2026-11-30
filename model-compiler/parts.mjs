@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Ajv from 'ajv';
+import addFormats from 'ajv-formats';
 import { enrichmentFile } from './config.mjs';
 import { compareCodePoint } from './order.mjs';
 import { copyLf } from './lf.mjs';
@@ -50,8 +51,9 @@ export function checkPart(dirName) {
     return { problems: [...problems, `parts/${dirName}/index.json: sections must be a non-empty array`], manifest };
   }
 
-  const expected = new Set(['index.json', 'README.md']); // README.md: design notes, not published
+  const expected = new Set(['index.json', 'README.md']); // README.md: authoring notes, not published
   const ajv = new Ajv({ allErrors: true, strict: false });
+  addFormats(ajv); // a schema's ormat (e.g. date) is checked, not ignored
   for (const id of manifest.sections) {
     const where = `parts/${dirName}/section${id}`;
     const docs = {};

@@ -1,4 +1,4 @@
-// Task 2.1 test — value-type registry validation + provenance.
+// Test: value-type registry validation + provenance.
 //
 // Usage: node value-type-registry.test.mjs
 

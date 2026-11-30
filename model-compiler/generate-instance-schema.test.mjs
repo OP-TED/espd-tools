@@ -1,4 +1,4 @@
-// Task 4.1 test — generated instance-data schema accepts a valid C31 instance
+// Test: generated instance-data schema accepts a valid C31 instance
 // and rejects a malformed one. Uses the project's Ajv (2020).
 //
 // Usage: node generate-instance-schema.test.mjs
@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import Ajv from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 import { readStructuralCore } from './read-structural-core.mjs';
 import { overlayEnrichment } from './overlay-enrichment.mjs';
 import { loadValidatedRegistry } from './value-type-registry.mjs';
@@ -33,6 +34,7 @@ const { edm, CODE, core, sidecar, criterion, hints, baselineSchema, schema, ajv,
   const schema = generateInstanceSchema(criterion, registry, { partId: 'IV', outputId: CODE, hints });
 
   const ajv = new Ajv({ allErrors: true, strict: false });
+  addFormats(ajv);
   const validate = ajv.compile(schema);
   return { edm, CODE, core, sidecar, criterion, hints, baselineSchema, schema, ajv, validate, registry };
 })();
@@ -105,7 +107,7 @@ check('a malformed instance (wrong type for numberOfYears) is rejected', () => {
   assert.ok(!validate(bad), 'expected invalid due to numberOfYears type');
 });
 
-// -------- Task 4.2: hints add finer constraints beyond the baseline --------
+// -------- hints add finer constraints beyond the baseline --------
 
 // Complete, otherwise-valid requirement side; each test perturbs ONE field so
 // the assertion isolates the constraint under test.

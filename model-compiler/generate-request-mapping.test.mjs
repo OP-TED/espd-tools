@@ -1,4 +1,4 @@
-// Task 3.1 test — request-mapping generator produces a valid structure spec
+// Test: the request-mapping generator produces a valid structure spec
 // whose value-carrying nodes match the hand-authored part-IV.request.mapping.json.
 //
 // Usage: node generate-request-mapping.test.mjs
