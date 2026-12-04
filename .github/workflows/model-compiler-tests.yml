@@ -8,8 +8,8 @@ name: Model compiler tests
 # is skipped, which is right for a run by hand and wrong here: a misconfigured checkout must not pass by
 # skipping everything.
 #
-# TODO: the enrichment sources are in espd-conceptual-model#8 and not yet on release/5.0.0. Until that is
-# merged the checkout below uses the branch of that pull request. Then change its default to release/5.0.0.
+# The enrichment sources come from release/5.0.0 of espd-conceptual-model, the structure export and the code lists
+# from release/5.0.0 of ESPD-EDM, and the Schematron from develop. Each can be overridden in a manual run.
 
 on:
   pull_request:
@@ -28,7 +28,7 @@ on:
       conceptual_model_ref:
         description: 'espd-conceptual-model ref that holds the enrichment sources (branch, tag or SHA)'
         required: false
-        default: 'feature/espd-demo-model-enhancements'
+        default: 'release/5.0.0'
         type: string
       edm_ref:
         description: 'ESPD-EDM ref that holds criterion/espd-edm.json and the code lists'
@@ -58,7 +58,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: OP-TED/espd-conceptual-model
-          ref: ${{ inputs.conceptual_model_ref || 'feature/espd-demo-model-enhancements' }}
+          ref: ${{ inputs.conceptual_model_ref || 'release/5.0.0' }}
           path: espd-conceptual-model
 
       - name: Checkout the EA export and the code lists (ESPD-EDM)

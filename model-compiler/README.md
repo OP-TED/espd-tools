@@ -176,8 +176,7 @@ way the compiler finds them (`config.mjs`: the sibling-checkout layout, or `ESPD
 
 `.github/workflows/model-compiler-tests.yml` runs them on every change to `model-compiler/`: it checks out
 espd-conceptual-model (the enrichment), ESPD-EDM (`criterion/espd-edm.json` and the code lists) and
-espd-validation-schematron next to this repository and sets the variables above. Until the enrichment is on
-`release/5.0.0` of espd-conceptual-model, it checks out that pull request's branch; see the TODO in the workflow.
+espd-validation-schematron next to this repository and sets the variables above. The enrichment is taken from `release/5.0.0` of espd-conceptual-model.
 
 A new test file that needs inputs declares them with `skipReason([...])` from `testkit.mjs` and registers its
 cases with `checkWith(skip)`; build anything that reads an input inside the case or behind `skip`, not at the
